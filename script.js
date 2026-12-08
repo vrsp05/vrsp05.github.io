@@ -276,4 +276,59 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+// --- AUTO-SORT PROJECTS (ACTIVE FIRST, THEN MOST RECENT) ---
+    const projectGrid = document.querySelector('.project-grid');
+    if (projectGrid) {
+        const months = {
+            jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+            jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+        };
+
+        const parseDateValue = (str) => {
+            const clean = str.trim().toLowerCase();
+            if (clean.includes('present')) return 999999;
+            const yearMatch = clean.match(/\d{4}/);
+            if (!yearMatch) return 0;
+            const monthMatch = clean.match(/[a-z]{3}/);
+            const month = monthMatch ? (months[monthMatch[0]] || 0) : 0;
+            return parseInt(yearMatch[0], 10) * 100 + month;
+        };
+
+        const getDateRange = (card) => {
+            const text = card.querySelector('.project-date')?.textContent || '';
+            const parts = text.split(/[–-]/);
+            const start = parseDateValue(parts[0]);
+            const end = parts.length > 1 ? parseDateValue(parts[1]) : start;
+            return { start, end };
+        };
+
+        Array.from(projectGrid.querySelectorAll('.project-card'))
+            .sort((a, b) => {
+                const dateA = getDateRange(a);
+                const dateB = getDateRange(b);
+                return dateB.end !== dateA.end
+                    ? dateB.end - dateA.end
+                    : dateB.start - dateA.start;
+            })
+            .forEach((card) => projectGrid.appendChild(card));
+}
+
+// --- PROJECT CATEGORY FILTERS ---
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const selected = btn.dataset.filter;
+            projectCards.forEach((card) => {
+                const match = selected === 'all' || card.dataset.category === selected;
+                card.classList.toggle('hidden', !match);
+            });
+        });
+    });
+
+
 });

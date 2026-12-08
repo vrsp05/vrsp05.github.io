@@ -226,229 +226,185 @@
         </section>
 
         <section id="projects">
-        <h2>Projects</h2>
+            <h2>Projects</h2>
 
-        <!-- SINGLE COMBINED BANNER -->
-        <div class="under-construction-banner">
-            <i class="fas fa-tools"></i>
-            <span>YouTube videos and detailed documentation for some projects are currently in development!</span>
-        </div>
-
-        <div class="project-grid">
-
-            <!-- Project 1 -->
-            <div class="project-card">
-                <h3>C# Food Storage Management System</h3>
-                <p>Built a complete C# .NET 8 WinForms desktop app to manage food inventory. Migrated from a console application, it features full CRUD operations for user accounts and food items, a dashboard for expiring items, real-time search, and automated email summaries. The project is distributed with a professional ClickOnce installer, demonstrating the full software development lifecycle.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/Food-Storage-Management-System-GUI.git" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://youtu.be/vZ0mJm85vvQ" target="_blank" class="project-btn youtube-btn">
-                        <i class="fab fa-youtube"></i> YouTube
-                    </a>
-                    <a href="https://docs.google.com/document/d/1Nq1Xgx2npbi6bhEQofvrDeZHvifQHePCPfij4twRYco/edit?usp=sharing" target="_blank" class="project-btn doc-btn">
-                        <i class="fas fa-book"></i> Documentation
-                    </a>
-                </div>
+            <div class="project-filters">
+                <button type="button" class="filter-btn active" data-filter="all">All (11)</button>
+                <button type="button" class="filter-btn" data-filter="hardware">Embedded &amp; Hardware (7)</button>
+                <button type="button" class="filter-btn" data-filter="software">Software &amp; Web (4)</button>
             </div>
 
-            <!-- Project 2 -->
-            <div class="project-card">
-                <h3>C++ Expense Tracker</h3>
-                <p>Developed a command-line Expense Tracker using C++, STL algorithms, and file handling. The program allows users to add, filter, save, and load expenses efficiently. Key Features: File handling to store expenses. STL algorithms for managing data. Input validation and error handling.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/Expense-Tracker.git" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://youtu.be/IPpC3U34hpw" target="_blank" class="project-btn youtube-btn">
-                        <i class="fab fa-youtube"></i> YouTube
-                    </a>
+            <div class="project-grid">
+
+                <!-- 1. MiniSentinel.io -->
+                <div class="project-card" data-category="hardware">
+                    <div class="project-meta">
+                        <span class="project-tag">Personal</span>
+                        <span class="project-date">Jul 2026 – Present</span>
+                    </div>
+                    <h3>MiniSentinel.io &amp; Self-Hosted Linux Server</h3>
+                    <p>Distributed ESP32-CAM surveillance network running C++ and FreeRTOS firmware with automated Wi-Fi recovery and offline 32GB SD card buffering, streaming live telemetry and 720p video payloads to a custom self-hosted Linux media server.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/esp32-monitoring-system" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
                 </div>
+
+                <!-- 2. Vector Rover -->
+                <div class="project-card" data-category="hardware">
+                    <div class="project-meta">
+                        <span class="project-tag">Personal</span>
+                        <span class="project-date">Nov 2026 – Present</span>
+                    </div>
+                    <h3>Vector Rover Command Center</h3>
+                    <p>Coordinate-driven ESP32-CAM autonomous rover combining 2D kinematics, custom 3D-printed sensor mounts, and a real-time WebSockets telemetry dashboard for wireless mission control and obstacle-aware navigation.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/esp32-vector-rover" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. Ultrasonic Sensor Calibration -->
+                <div class="project-card" data-category="hardware">
+                    <div class="project-meta">
+                        <span class="project-tag">Coursework</span>
+                        <span class="project-date">Nov 2026 – Dec 2026</span>
+                    </div>
+                    <h3>Ultrasonic Distance Sensor Calibration &amp; Error Modeling</h3>
+                    <p>Empirical C++ calibration and digital filtering pipeline on an Arduino Nano integrating HC-SR04 and DHT11 sensors. Applied multivariable partial-derivative error modeling, a 5-ping median filter, and least-squares regression to cut Mean Absolute Error by 58.4% and timing jitter by 65.0%.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/ultrasonic-temp-calibration" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. BYU STEM Camp RC Car -->
+                <div class="project-card" data-category="hardware">
+                    <div class="project-meta">
+                        <span class="project-tag">Workshop</span>
+                        <span class="project-date">May 2026 – Jul 2026</span>
+                    </div>
+                    <h3>BYU STEM Camp RC Car (ESP32-CAM Robotics Workshop)</h3>
+                    <p>Standalone Wi-Fi RC car platform turning an ESP32-CAM into an offline access point, low-latency MJPEG streamer (10 MHz XCLK), and DRV8833 motor controller. Calibrated OV2640/OV3660 registers, stabilized 4-AA power rails, and co-authored student assembly guides.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/STEM-Camp-RC-Car" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. BYUI iHack 2026 -->
+                <div class="project-card" data-category="hardware">
+                    <div class="project-meta">
+                        <span class="project-tag">Hackathon</span>
+                        <span class="project-date">Nov 2026</span>
+                    </div>
+                    <h3>Custom ESP32 Game Controllers &amp; Voxel Campus Simulator (BYUI iHack 2026)</h3>
+                    <p>Designed, wired, and 3D-printed two physical handheld ESP32 game controllers during a 24-hour hackathon, engineering C++ firmware and a low-latency Web Bluetooth / Gamepad HID input layer for simultaneous two-player WebGL 2 gameplay.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/The-Spirit-Of-Ricks-Game" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6. STM32 Battery Voltage Meter -->
+                <div class="project-card" data-category="hardware">
+                    <div class="project-meta">
+                        <span class="project-tag">Coursework</span>
+                        <span class="project-date">Jan 2025 – Apr 2025</span>
+                    </div>
+                    <h3>Microcontroller-Based Battery Voltage Meter (STM32)</h3>
+                    <p>Embedded measurement system on an STM32 Nucleo board calculating voltage and charge percentage for 1.5V, 3V, and 9V batteries. Implemented ADC sensing, I2C LCD output, UART terminal commands, and LED status indicators.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/ECEN-260-Final-Project" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 7. TinacoSmart -->
+                <div class="project-card" data-category="hardware">
+                    <div class="project-meta">
+                        <span class="project-tag">Personal</span>
+                        <span class="project-date">Mar 2026 – Present</span>
+                    </div>
+                    <h3>TinacoSmart: Ultrasonic Water Level Monitor</h3>
+                    <p>Low-cost, non-contact water-level monitor designed for residential tanks in the Dominican Republic. Pairs an Arduino and ultrasonic sensor with custom C++ pulse-timing calibration, an I2C LCD readout, and tri-color LED status logic.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/Tinaco-Smart-Water-Level-Monitor" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 8. Commercial Medical Supply Catalog Platforms -->
+                <div class="project-card" data-category="software">
+                    <div class="project-meta">
+                        <span class="project-tag">Client</span>
+                        <span class="project-date">Apr 2026</span>
+                    </div>
+                    <h3>Commercial Medical Supply Catalog Platforms</h3>
+                    <p>Independently architected and deployed bilingual e-commerce catalog storefronts serving U.S. preparedness customers and Latin American medical institutions, featuring responsive layouts, automated Google Sheets inventory sync, and quote inquiry workflows.</p>
+                    <div class="project-links">
+                        <a href="https://vrsp05.github.io/Preppers-Supplies/" target="_blank" class="project-btn doc-btn">
+                            <i class="fas fa-globe"></i> Live Site (EN)
+                        </a>
+                        <a href="https://vrsp05.github.io/Suministros-Medicos-De-Confianza/" target="_blank" class="project-btn doc-btn">
+                            <i class="fas fa-globe"></i> Live Site (ES)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 9. AI Job Coach -->
+                <div class="project-card" data-category="software">
+                    <div class="project-meta">
+                        <span class="project-tag">Coursework</span>
+                        <span class="project-date">Jan 2026 – Apr 2026</span>
+                    </div>
+                    <h3>AI Job Coach</h3>
+                    <p>Full-stack Node.js web application integrating the Google Gemini API and a Supabase (PostgreSQL) backend to deliver tailored resume feedback and interview practice. Built in a four-person team using RESTful routes, user authentication, and strict Git pull-request workflows.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/CSE-310-Team-7-Project" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 10. C# Food Storage Management System -->
+                <div class="project-card" data-category="software">
+                    <div class="project-meta">
+                        <span class="project-tag">Coursework</span>
+                        <span class="project-date">Sep 2024 – Dec 2024</span>
+                    </div>
+                    <h3>C# Food Storage Management System</h3>
+                    <p>C# .NET 8 WinForms desktop application managing household food inventory with full account and item CRUD operations, an expiration tracking dashboard, real-time search, automated email summaries, and a ClickOnce installer.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/Food-Storage-Management-System-GUI" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 11. Jason James Medicine Portfolio -->
+                <div class="project-card" data-category="software">
+                    <div class="project-meta">
+                        <span class="project-tag">Client</span>
+                        <span class="project-date">2025</span>
+                    </div>
+                    <h3>Jason James Medicine Portfolio</h3>
+                    <p>Mobile-first single-page portfolio built with semantic HTML5, CSS3 Flexbox/Grid, and Vanilla JavaScript to highlight global charitable medical impact with full ARIA accessibility compliance and zero external framework overhead.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/vrsp05/Jason-James-Medicine-Portfolio" target="_blank" class="project-btn github-btn">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </div>
+
             </div>
-
-            <!-- Project 3 -->
-            <div class="project-card">
-                <h3>Ultrasonic Security System</h3>
-                <p>ECEN 106 Arduino project implementing ultrasonic proximity detection with LED and buzzer alerts, strengthening my understanding of embedded systems. This project predates my use of GitHub.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://youtu.be/8yk6n0kqEtI" target="_blank" class="project-btn youtube-btn">
-                        <i class="fab fa-youtube"></i> YouTube
-                    </a>
-                    <a href="downloads/Victor Santana's ECEN-106 Final Project Report.pdf" target="_blank" class="project-btn doc-btn">
-                        <i class="fas fa-book"></i> Documentation
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 4 -->
-            <div class="project-card">
-                <h3>4-Bit CPU Design</h3>
-                <p>ECEN 240 final project where I built a custom 4-bit CPU in Logisim Evolution with an ALU, registers, and ROM to execute basic operations and manage data flow, strengthening my understanding of digital logic and CPU design. Logisim Evolution file available.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="downloads/FinalProjectCPU_Extra.circ" download="FinalProjectCPU_Extra.circ" class="project-btn doc-btn">
-                        <i class="fas fa-book"></i> Logisim File
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 5 -->
-            <div class="project-card">
-                <h3>Microcontroller-Based Battery Voltage Meter</h3>
-                <p>Embedded systems project using an STM32 Nucleo board to measure and display voltage and charge percentage for 1.5V, 3V, and 9V batteries. Implemented ADC for voltage sensing, I2C for LCD output, and UART commands for user interaction, with LED indicators for battery selection and system state.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/ECEN-260-Final-Project.git" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://youtube.com/shorts/q6mWsFuafF4" target="_blank" class="project-btn youtube-btn">
-                        <i class="fab fa-youtube"></i> YouTube
-                    </a>
-                    <a href="downloads/ECEN_260_Final_Project_Report.pdf" target="_blank" class="project-btn doc-btn">
-                        <i class="fas fa-book"></i> Documentation
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 6 -->
-            <div class="project-card">
-                <h3>Java Orbit Mission Planner</h3>
-                <p>Developed a high-fidelity Java application to automate "Go/No-Go" mission validation. Engineered a modular architecture with a custom State Machine Parser to reconstruct hierarchical rocket-to-payload data from CSV files, ensuring 100% data integrity. Integrated JUnit 5 unit testing and a custom persistence layer to manage complex mission manifests, preventing over-capacity failures via strict input validation.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/Orbit-Mission-Planner" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://youtu.be/yI7XL-DyvNc" target="_blank" class="project-btn youtube-btn">
-                        <i class="fab fa-youtube"></i> YouTube
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 7 -->
-            <div class="project-card">
-                <h3>Jason James Medicine Portfolio</h3>
-                <p>Architected a high-performance single-page portfolio using a mobile-first philosophy and semantic HTML5/CSS3. Engineered a responsive UI with Flexbox and Grid to showcase global charitable impact, ensuring 100% accessibility compliance via ARIA labeling. Utilized Vanilla JavaScript to avoid external dependencies, achieving near-instantaneous load times and optimized performance for professional outreach.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/Jason-James-Medicine-Portfolio" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://jason-james-medicine.netlify.app/" target="_blank" class="project-btn doc-btn">
-                        <i class="fas fa-book"></i> Website Link
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 8 -->
-            <div class="project-card">
-                <h3>Secure C++ Password Manager</h3>
-                <p>Engineered a modular C++ application utilizing OOP to manage sensitive data via a secure master-account system. Developed a CRUD engine with the C++ STL for dynamic storage and persistent file I/O. Ensured reliability through a custom unique ID algorithm and exception handling for input validation, preventing data corruption and unauthorized access via a restricted login lifecycle.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/Password-Manager-cpp" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://youtu.be/vUFVAjBw8Dk" target="_blank" class="project-btn youtube-btn">
-                        <i class="fab fa-youtube"></i> YouTube
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 9 -->
-            <div class="project-card">
-                <h3>Python Random Password Generator</h3>
-                <p>Developed a Python utility to automate the generation of randomized strings for credential management. Implemented a nested-loop architecture using the random library for high-volume generation and custom-length parameters. Features a character-mapping system integrating alphanumeric and special symbols to ensure high entropy. Demonstrated proficiency in writing clean, modular Python code and handling user-driven I/O operations.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/Password-Generator" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 10 -->
-            <div class="project-card">
-                <h3>TinacoSmart: Ultrasonic Water Level Monitor</h3>
-                <p>Engineered a low-cost, non-contact monitoring system to automate water tracking for residential tanks in the Dominican Republic. Integrated an Arduino with an HC-SR04 ultrasonic sensor to translate pulse-timing into a 0-100% capacity readout. Utilized I2C communication for an LCD and a tri-color LED logic system for real-time status. Eliminated manual inspections via calibrated telemetry and custom embedded C++ logic.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/Tinaco-Smart-Water-Level-Monitor" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://www.tinkercad.com/things/k20huwE304E-tinaco-smart-water-level-monitor?sharecode=YICDg_yQANTm0KqLDXGXkjaOhw_Eq1gw8RxzhLHUL2E" target="_blank" class="project-btn doc-btn">
-                        <i class="fas fa-book"></i> TinkerCad Link
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 11 -->
-            <div class="project-card">
-                <h3>CoreGuard-RS: Nuclear Reactor Monitoring</h3>
-                <p>Built a safety-critical nuclear reactor monitoring simulation in Rust. The console-based API manages a centralized registry, enabling operators to add, track, and decommission reactor zones. I leveraged Rust’s strict ownership model and robust error-handling to ensure absolute memory safety and data integrity. The project includes automated unit testing via Cargo to rigorously verify core safety logic and handle invalid operations gracefully.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/CoreGuard-RS" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://www.youtube.com/watch?v=LRLxwlVch3c" target="_blank" class="project-btn youtube-btn">
-                        <i class="fab fa-youtube"></i> YouTube
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 12 -->
-            <div class="project-card">
-                <h3>GNC Spacecraft-Ground Control Link</h3>
-                <p>Developed a Python-based TCP network simulator modeling a mission-critical communication link between a Spacecraft (Server) and Ground Control (Client). Utilizing the standard socket library, this project demonstrates GNC engineering fundamentals through robust connection management. Features include remote command parsing, retrieving simulated telemetry from onboard memory, and maintaining persistent server states to allow for multiple sequential mission sessions.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/Spacecraft-Ground-Control-Simulator" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://www.youtube.com/watch?v=MN-oenKiOCM" target="_blank" class="project-btn youtube-btn">
-                        <i class="fab fa-youtube"></i> YouTube
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 13 -->
-            <div class="project-card">
-                <h3>GNC-Control-Dashboard: SCADA HMI & Data Historian</h3>
-                <p>Engineered a Django-based SCADA HMI dashboard serving as a centralized control hub for embedded systems. It enables operators to monitor real-time system health and securely update critical thresholds. Built with a "Mission Assurance" focus, the project features a persistent SQLite Data Historian for chronological logging and an automated unit testing suite to guarantee system reliability.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/gnc-control-dashboard" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://www.youtube.com/watch?v=U7t1X3y6XEs" target="_blank" class="project-btn youtube-btn">
-                        <i class="fab fa-youtube"></i> YouTube
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Project 14 -->
-            <div class="project-card">
-                <h3>AI Job Coach</h3>
-                <p>Collaborated on a full-stack Node.js web app that uses the Google Gemini API to help students optimize resumes against specific job descriptions. Backed by Supabase (PostgreSQL), the platform provides AI-driven document feedback and interview practice. In our four-person team, I managed project documentation, developed RESTful backend logic, and utilized strict Git workflows to deliver a secure application with full CRUD functionality and user authentication.</p>
-                <!-- New container for the links -->
-                <div class="project-links">
-                    <a href="https://github.com/vrsp05/CSE-310-Team-7-Project" target="_blank" class="project-btn github-btn">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://webmailbyui-my.sharepoint.com/:p:/g/personal/vrsp05_byui_edu/IQD5Vw_qMTpPTbCWzcIuUoZ-Aa4l3ETnuJjmCK9eDwEahPg?e=BySCPK" target="_blank" class="project-btn doc-btn">
-                        <i class="fas fa-book"></i> Presentation Link
-                    </a>
-                </div>
-            </div>   
-
-            <!-- More projects can go here -->
-
-        </div>
         </section>
 
 
@@ -488,6 +444,15 @@
                 <h3>A Street Cat Named Bob: And How He Saved My Life by James Bowen</h3>
                 <p>Lovely book about how everyone deserves a second chance and the unexpected friendships that can change our lives.</p>
                 <a href="https://a.co/d/5RoCYwr" target="_blank">View on Amazon</a>
+            </div>
+            </div>
+
+            <div class="book">
+            <img src="images/Make_It_Stick.jpg" alt="Make It Stick Book Cover">
+            <div class="book-info">
+                <h3>Make It Stick: The Science of Successful Learning by Peter C. Brown, Henry L. Roediger III &amp; Mark A. McDaniel</h3>
+                <p>A practical, research-backed guide to how real learning happens. It reshaped how I study complex engineering topics by leaning on active recall, spaced repetition, and self-testing instead of passive rereading.</p>
+                <a href="https://a.co/d/0a7ovroQ" target="_blank">View on Amazon</a>
             </div>
             </div>
 
