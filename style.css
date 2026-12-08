@@ -897,3 +897,43 @@ footer {
     text-decoration: none;
 }
 /* === END: INLINE LINK STYLING === */
+
+/* === AUTOMATED PDF VIEWER CONTROLS === */
+.pdf-viewer .document-image {
+    margin-bottom: 1rem;
+}
+
+.pdf-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.pdf-nav-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #004080;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pdf-nav-btn:hover:not(:disabled) {
+    background-color: #002b56;
+}
+
+.pdf-nav-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.pdf-page-info {
+    font-weight: 600;
+    color: #333;
+}
+
+/* === AUTOMATED PDF VIEWER CONTROLS END === */

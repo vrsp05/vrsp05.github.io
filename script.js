@@ -215,4 +215,65 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     handleInitialLoad();
+
+    // --- AUTOMATED PDF VIEWER ---
+    if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        document.querySelectorAll('.pdf-viewer').forEach((viewer) => {
+            const url = viewer.dataset.pdf;
+            viewer.innerHTML = `
+                <canvas class="document-image"></canvas>
+                <div class="pdf-controls" style="display: none;">
+                    <button type="button" class="pdf-nav-btn pdf-prev"><i class="fas fa-chevron-left"></i> Prev</button>
+                    <span class="pdf-page-info"></span>
+                    <button type="button" class="pdf-nav-btn pdf-next">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            `;
+
+            const canvas = viewer.querySelector('canvas');
+            const ctx = canvas.getContext('2d');
+            const controls = viewer.querySelector('.pdf-controls');
+            const prevBtn = viewer.querySelector('.pdf-prev');
+            const nextBtn = viewer.querySelector('.pdf-next');
+            const pageInfo = viewer.querySelector('.pdf-page-info');
+
+            let pdfDoc = null;
+            let pageNum = 1;
+            let rendering = false;
+
+            const renderPage = (num) => {
+                rendering = true;
+                pdfDoc.getPage(num).then((page) => {
+                    const viewport = page.getViewport({ scale: 2 });
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    return page.render({ canvasContext: ctx, viewport }).promise;
+                }).then(() => {
+                    rendering = false;
+                    pageInfo.textContent = `Page ${pageNum} of ${pdfDoc.numPages}`;
+                    prevBtn.disabled = pageNum <= 1;
+                    nextBtn.disabled = pageNum >= pdfDoc.numPages;
+                });
+            };
+
+            pdfjsLib.getDocument(url).promise.then((pdf) => {
+                pdfDoc = pdf;
+                if (pdf.numPages > 1) controls.style.display = 'flex';
+                renderPage(pageNum);
+            }).catch(() => {
+                viewer.innerHTML = '<p>Preview unavailable. Use the buttons below to view or download.</p>';
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (!rendering && pageNum > 1) renderPage(--pageNum);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (!rendering && pageNum < pdfDoc.numPages) renderPage(++pageNum);
+            });
+        });
+    }
+
 });
