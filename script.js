@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
         img.src = imageSrc;
     });
 
-    let currentImageIndex = 0;
+    let currentImageIndex = Math.floor(Math.random() * backgroundImages.length);
 
     const rotateBackground = () => {
         console.log('Setting background to:', backgroundImages[currentImageIndex]);
@@ -215,4 +215,120 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     handleInitialLoad();
+
+    // --- AUTOMATED PDF VIEWER ---
+    if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        document.querySelectorAll('.pdf-viewer').forEach((viewer) => {
+            const url = viewer.dataset.pdf;
+            viewer.innerHTML = `
+                <canvas class="document-image"></canvas>
+                <div class="pdf-controls" style="display: none;">
+                    <button type="button" class="pdf-nav-btn pdf-prev"><i class="fas fa-chevron-left"></i> Prev</button>
+                    <span class="pdf-page-info"></span>
+                    <button type="button" class="pdf-nav-btn pdf-next">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            `;
+
+            const canvas = viewer.querySelector('canvas');
+            const ctx = canvas.getContext('2d');
+            const controls = viewer.querySelector('.pdf-controls');
+            const prevBtn = viewer.querySelector('.pdf-prev');
+            const nextBtn = viewer.querySelector('.pdf-next');
+            const pageInfo = viewer.querySelector('.pdf-page-info');
+
+            let pdfDoc = null;
+            let pageNum = 1;
+            let rendering = false;
+
+            const renderPage = (num) => {
+                rendering = true;
+                pdfDoc.getPage(num).then((page) => {
+                    const viewport = page.getViewport({ scale: 2 });
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    return page.render({ canvasContext: ctx, viewport }).promise;
+                }).then(() => {
+                    rendering = false;
+                    pageInfo.textContent = `Page ${pageNum} of ${pdfDoc.numPages}`;
+                    prevBtn.disabled = pageNum <= 1;
+                    nextBtn.disabled = pageNum >= pdfDoc.numPages;
+                });
+            };
+
+            pdfjsLib.getDocument(url).promise.then((pdf) => {
+                pdfDoc = pdf;
+                if (pdf.numPages > 1) controls.style.display = 'flex';
+                renderPage(pageNum);
+            }).catch(() => {
+                viewer.innerHTML = '<p>Preview unavailable. Use the buttons below to view or download.</p>';
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (!rendering && pageNum > 1) renderPage(--pageNum);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (!rendering && pageNum < pdfDoc.numPages) renderPage(++pageNum);
+            });
+        });
+    }
+
+// --- AUTO-SORT PROJECTS (ACTIVE FIRST, THEN MOST RECENT) ---
+    const projectGrid = document.querySelector('.project-grid');
+    if (projectGrid) {
+        const months = {
+            jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+            jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+        };
+
+        const parseDateValue = (str) => {
+            const clean = str.trim().toLowerCase();
+            if (clean.includes('present')) return 999999;
+            const yearMatch = clean.match(/\d{4}/);
+            if (!yearMatch) return 0;
+            const monthMatch = clean.match(/[a-z]{3}/);
+            const month = monthMatch ? (months[monthMatch[0]] || 0) : 0;
+            return parseInt(yearMatch[0], 10) * 100 + month;
+        };
+
+        const getDateRange = (card) => {
+            const text = card.querySelector('.project-date')?.textContent || '';
+            const parts = text.split(/[–-]/);
+            const start = parseDateValue(parts[0]);
+            const end = parts.length > 1 ? parseDateValue(parts[1]) : start;
+            return { start, end };
+        };
+
+        Array.from(projectGrid.querySelectorAll('.project-card'))
+            .sort((a, b) => {
+                const dateA = getDateRange(a);
+                const dateB = getDateRange(b);
+                return dateB.end !== dateA.end
+                    ? dateB.end - dateA.end
+                    : dateB.start - dateA.start;
+            })
+            .forEach((card) => projectGrid.appendChild(card));
+}
+
+// --- PROJECT CATEGORY FILTERS ---
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const selected = btn.dataset.filter;
+            projectCards.forEach((card) => {
+                const match = selected === 'all' || card.dataset.category === selected;
+                card.classList.toggle('hidden', !match);
+            });
+        });
+    });
+
+
 });
