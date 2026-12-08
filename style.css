@@ -996,3 +996,22 @@ footer {
 }
 
 /* === PROJECT FILTERS & METADATA === */
+
+/* === BOOKS CARD ALIGNMENT POLISH === */
+.book img {
+    width: 150px;
+    height: 220px;
+    object-fit: cover;
+}
+
+.book-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.book-info p {
+    flex-grow: 1;
+}
+
+/* === BOOKS CARD ALIGNMENT POLISH === */

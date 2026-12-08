@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
         img.src = imageSrc;
     });
 
-    let currentImageIndex = 0;
+    let currentImageIndex = Math.floor(Math.random() * backgroundImages.length);
 
     const rotateBackground = () => {
         console.log('Setting background to:', backgroundImages[currentImageIndex]);
