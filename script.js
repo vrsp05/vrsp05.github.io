@@ -332,13 +332,49 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- DAILY VISITOR TRACKER ---
-    const TRACKER_URL = '__TRACKER_URL__';
-    if (!sessionStorage.getItem('visitLogged') && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-        const page = encodeURIComponent(location.hash || '#about');
-        const ref = encodeURIComponent(document.referrer || 'direct');
-        fetch(`${TRACKER_URL}?page=${page}&ref=${ref}`, { mode: 'no-cors' }).catch(() => {});
-        sessionStorage.setItem('visitLogged', 'true');
-    }
+// --- SESSION ANALYTICS TRACKER ---
+    const TRACKER_URL = '__TRACKER_URL__'; // Replaced automatically with your GitHub Secret during deploy
+    if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') { // Skip tracking during local Live Server tests
+        const startTime = Date.now(); // Record exact timestamp when the visitor opened the page
+        const sections = new Set([location.hash || '#about']); // Track unique sections visited, starting with initial hash or #about
+        const docs = new Set(); // Track unique documents downloaded or opened
+        const projects = new Set(); // Track unique project links clicked
+        let sent = false; // Prevent sending duplicate rows if multiple exit events fire
+
+        // Track section changes when the URL hash updates
+        window.addEventListener('hashchange', () => { // Fires whenever the URL hash changes
+            if (location.hash) sections.add(location.hash); // Add the new section to the Set
+        });
+
+        // Track clicks on nav links, PDF downloads, and project buttons
+        document.addEventListener('click', (e) => { // Listen for clicks anywhere on the page
+            const link = e.target.closest('a'); // Find the nearest anchor tag if an icon/span inside it was clicked
+            if (!link) return; // Ignore clicks that are not on links
+
+            const href = link.getAttribute('href') || ''; // Grab the link's href attribute
+            if (href.startsWith('#') && href.length > 1) { // Check if it is an in-page section link
+                sections.add(href); // Record the section visited
+            }
+
+            if (href.toLowerCase().includes('.pdf') || link.hasAttribute('download')) { // Check if it is a PDF or download link
+                const lower = href.toLowerCase(); // Normalize to lowercase for reliable matching
+                if (lower.includes('resume')) docs.add('Resume'); // Label Resume downloads
+                else if (lower.includes('cover')) docs.add('Cover Letter'); // Label Cover Letter downloads
+                else if (lower.includes('transcript')) docs.add('Transcript'); // Label Transcript downloads
+                else if (lower.includes('cv')) docs.add('CV'); // Label CV downloads
+                else docs.add(href.split('/').pop() || 'Document'); // Fallback to filename
+            }
+
+            const card = link.closest('.project-card'); // Check if the clicked link is inside a project card
+            if (card) { // If it is a project link
+                const title = card.querySelector('h3')?.textContent.trim(); // Read the project's heading text
+                if (title) projects.add(title); // Record the project name
+            }
+        });
+
+        // Send one clean summary row when the visitor leaves or switches away from the tab
+        const sendSummary = () => { // Helper function to package and transmit the session data
+            if (sent || sessionStorage.getItem('visitLogged')) return; // Skip if already sent this session
+            sent = true; // Mark as sent in memory
 
 });
