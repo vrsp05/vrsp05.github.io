@@ -14,7 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
         'images/bg3.jpg',
         'images/bg4.jpg',
         'images/bg5.jpg',
-        'images/bg6.jpg'
+        'images/bg6.jpg',
+        'images/bg7.jpg',
+        'images/bg8.jpg'
     ];
 
     console.log('Background images array:', backgroundImages);
@@ -330,5 +332,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- DAILY VISITOR TRACKER ---
+    const TRACKER_URL = '__TRACKER_URL__';
+    if (!sessionStorage.getItem('visitLogged') && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        const page = encodeURIComponent(location.hash || '#about');
+        const ref = encodeURIComponent(document.referrer || 'direct');
+        fetch(`${TRACKER_URL}?page=${page}&ref=${ref}`, { mode: 'no-cors' }).catch(() => {});
+        sessionStorage.setItem('visitLogged', 'true');
+    }
 
 });
