@@ -376,5 +376,29 @@ document.addEventListener('DOMContentLoaded', () => {
         const sendSummary = () => { // Helper function to package and transmit the session data
             if (sent || sessionStorage.getItem('visitLogged')) return; // Skip if already sent this session
             sent = true; // Mark as sent in memory
+            sessionStorage.setItem('visitLogged', 'true'); // Mark as sent for this browser tab
+
+            const duration = Math.max(1, Math.round((Date.now() - startTime) / 1000)); // Calculate total seconds spent on site
+            const params = new URLSearchParams({ // Build URL-encoded query parameters matching Code.gs
+                sections: Array.from(sections).join(', '), // Comma-separated list of visited sections
+                ref: document.referrer || 'direct', // Traffic source or 'direct'
+                duration: String(duration), // Time on site in seconds
+                docs: docs.size ? Array.from(docs).join(', ') : 'none', // Comma-separated documents or 'none'
+                projects: projects.size ? Array.from(projects).join(', ') : 'none' // Comma-separated projects or 'none'
+            });
+
+            const url = `${TRACKER_URL}?${params.toString()}`; // Append parameters to the Apps Script Web App URL
+            if (navigator.sendBeacon) { // Use sendBeacon when supported (most reliable on tab close)
+                navigator.sendBeacon(url); // Fire silent background POST request
+            } else { // Fallback for older browsers
+                fetch(url, { mode: 'no-cors', keepalive: true }).catch(() => {}); // Fire silent background GET request
+            }
+        };
+
+        document.addEventListener('visibilitychange', () => { // Fires when user switches tabs or minimizes browser
+            if (document.visibilityState === 'hidden') sendSummary(); // Send summary as soon as the page is hidden
+        });
+        window.addEventListener('pagehide', sendSummary); // Backup trigger for mobile Safari and tab closures
+    }
 
 });
