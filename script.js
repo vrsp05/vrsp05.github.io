@@ -336,69 +336,65 @@ document.addEventListener('DOMContentLoaded', () => {
     const TRACKER_URL = '__TRACKER_URL__'; // Replaced automatically with your GitHub Secret during deploy
     if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') { // Skip tracking during local Live Server tests
         const startTime = Date.now(); // Record exact timestamp when the visitor opened the page
-        const sections = new Set([location.hash || '#about']); // Track unique sections visited, starting with initial hash or #about
+        const sections = new Set([location.hash || '#about']); // Track unique sections visited
         const docs = new Set(); // Track unique documents downloaded or opened
         const projects = new Set(); // Track unique project links clicked
-        let sent = false; // Prevent sending duplicate rows if multiple exit events fire
+        let sent = false; // Prevent duplicate rows if exit events fire twice
 
-        // Track section changes when the URL hash updates
-        window.addEventListener('hashchange', () => { // Fires whenever the URL hash changes
-            if (location.hash) sections.add(location.hash); // Add the new section to the Set
+        window.addEventListener('hashchange', () => { // Track section changes when URL hash updates
+            if (location.hash) sections.add(location.hash);
         });
 
-        // Track clicks on nav links, PDF downloads, and project buttons
-        document.addEventListener('click', (e) => { // Listen for clicks anywhere on the page
-            const link = e.target.closest('a'); // Find the nearest anchor tag if an icon/span inside it was clicked
-            if (!link) return; // Ignore clicks that are not on links
+        document.addEventListener('click', (e) => { // Listen for clicks on links and buttons
+            const el = e.target.closest('a, button'); // Catch both <a> links and <button> elements
+            if (!el) return;
 
-            const href = link.getAttribute('href') || ''; // Grab the link's href attribute
-            if (href.startsWith('#') && href.length > 1) { // Check if it is an in-page section link
-                sections.add(href); // Record the section visited
+            const href = (el.getAttribute('href') || '').toLowerCase(); // Read href if it is a link
+            const text = (el.textContent || '').toLowerCase(); // Read visible button/link text
+            const isDownload = href.includes('.pdf') || el.hasAttribute('download') || text.includes('download'); // Detect any PDF/download click
+
+            if (href.startsWith('#') && href.length > 1) { // Record in-page section navigation
+                sections.add(el.getAttribute('href'));
             }
 
-            if (href.toLowerCase().includes('.pdf') || link.hasAttribute('download')) { // Check if it is a PDF or download link
-                const lower = href.toLowerCase(); // Normalize to lowercase for reliable matching
-                if (lower.includes('resume')) docs.add('Resume'); // Label Resume downloads
-                else if (lower.includes('cover')) docs.add('Cover Letter'); // Label Cover Letter downloads
-                else if (lower.includes('transcript')) docs.add('Transcript'); // Label Transcript downloads
-                else if (lower.includes('cv')) docs.add('CV'); // Label CV downloads
-                else docs.add(href.split('/').pop() || 'Document'); // Fallback to filename
+            if (isDownload) { // Identify which document was downloaded
+                const context = `${href} ${location.hash.toLowerCase()} ${text}`; // Check URL, current section, and button text
+                if (context.includes('resume')) docs.add('Resume');
+                else if (context.includes('cover')) docs.add('Cover Letter');
+                else if (context.includes('transcript')) docs.add('Transcript');
+                else if (context.includes('cv')) docs.add('CV');
+                else docs.add('Document');
             }
 
-            const card = link.closest('.project-card'); // Check if the clicked link is inside a project card
-            if (card) { // If it is a project link
-                const title = card.querySelector('h3')?.textContent.trim(); // Read the project's heading text
-                if (title) projects.add(title); // Record the project name
+            const card = el.closest('.project-card'); // Check if the click happened inside a project card
+            if (card && el.tagName === 'A') { // Only count actual project links (not filter buttons)
+                const title = card.querySelector('h3')?.textContent.trim(); // Read the project title
+                if (title) projects.add(title);
             }
         });
 
-        // Send one clean summary row when the visitor leaves or switches away from the tab
-        const sendSummary = () => { // Helper function to package and transmit the session data
-            if (sent || sessionStorage.getItem('visitLogged')) return; // Skip if already sent this session
-            sent = true; // Mark as sent in memory
-            sessionStorage.setItem('visitLogged', 'true'); // Mark as sent for this browser tab
+        const sendSummary = () => { // Send one complete summary row when the tab closes or navigates away
+            if (sent) return;
+            sent = true;
 
-            const duration = Math.max(1, Math.round((Date.now() - startTime) / 1000)); // Calculate total seconds spent on site
-            const params = new URLSearchParams({ // Build URL-encoded query parameters matching Code.gs
-                sections: Array.from(sections).join(', '), // Comma-separated list of visited sections
-                ref: document.referrer || 'direct', // Traffic source or 'direct'
-                duration: String(duration), // Time on site in seconds
-                docs: docs.size ? Array.from(docs).join(', ') : 'none', // Comma-separated documents or 'none'
-                projects: projects.size ? Array.from(projects).join(', ') : 'none' // Comma-separated projects or 'none'
+            const duration = Math.max(1, Math.round((Date.now() - startTime) / 1000)); // Total seconds on site
+            const params = new URLSearchParams({
+                sections: Array.from(sections).join(', '),
+                ref: document.referrer || 'direct',
+                duration: String(duration),
+                docs: docs.size ? Array.from(docs).join(', ') : 'none',
+                projects: projects.size ? Array.from(projects).join(', ') : 'none'
             });
 
-            const url = `${TRACKER_URL}?${params.toString()}`; // Append parameters to the Apps Script Web App URL
-            if (navigator.sendBeacon) { // Use sendBeacon when supported (most reliable on tab close)
-                navigator.sendBeacon(url); // Fire silent background POST request
-            } else { // Fallback for older browsers
-                fetch(url, { mode: 'no-cors', keepalive: true }).catch(() => {}); // Fire silent background GET request
+            const url = `${TRACKER_URL}?${params.toString()}`;
+            if (navigator.sendBeacon) {
+                navigator.sendBeacon(url);
+            } else {
+                fetch(url, { mode: 'no-cors', keepalive: true }).catch(() => {});
             }
         };
 
-        document.addEventListener('visibilitychange', () => { // Fires when user switches tabs or minimizes browser
-            if (document.visibilityState === 'hidden') sendSummary(); // Send summary as soon as the page is hidden
-        });
-        window.addEventListener('pagehide', sendSummary); // Backup trigger for mobile Safari and tab closures
+        window.addEventListener('pagehide', sendSummary); // Fires only when closing the tab or leaving the site
     }
 
 });
